@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CxFirst.ai — Agent Configuration Studio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600&display=swap');
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#f0f2f7;--surface:#fff;--border:#e2e8f0;--border2:#cbd5e1;--ink:#0f172a;--ink2:#1e293b;--muted:#64748b;--soft:#94a3b8;--ac:#e11d6a;--ac-bg:#fff0f5;--ac-dim:rgba(225,29,106,.10)}
+html{font-size:14px}body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+::-webkit-scrollbar{width:4px;height:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:99px}
+.shell{display:grid;grid-template-columns:56px 210px 1fr;grid-template-rows:52px 1fr;min-height:100vh}
+.topbar{grid-column:1/-1;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 18px;gap:14px;position:sticky;top:0;z-index:200}
+.logo{font-weight:800;font-size:15px;letter-spacing:-.5px;color:var(--ink);white-space:nowrap}.logo span{color:#7c3aed}
+.sep{width:1px;height:22px;background:var(--border);flex-shrink:0}
+.bc{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}.bc .cur{color:var(--ac);font-weight:600;transition:color .3s}
+.tr{margin-left:auto;display:flex;align-items:center;gap:8px}
+.lb{display:flex;align-items:center;gap:6px;background:#f0fdf4;border:1px solid #86efac;border-radius:999px;padding:4px 12px;font-size:11px;font-weight:600;color:#16a34a;font-family:'JetBrains Mono',monospace}
+.ld{width:6px;height:6px;border-radius:50%;background:#16a34a;animation:blink 1.8s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:5px 13px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid transparent;transition:all .15s;font-family:'Outfit',sans-serif}
+.bg{background:transparent;border-color:var(--border);color:var(--muted)}.bg:hover{border-color:var(--border2);color:var(--ink)}
+.bp{background:var(--ac);color:#fff;border-color:var(--ac);transition:background .3s}.bp:hover{filter:brightness(1.08)}
+.rail{background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:4px}
+.ri{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;cursor:pointer;color:var(--soft);transition:all .15s}.ri:hover{background:var(--bg);color:var(--ink)}.ri.on{background:var(--ac-dim);color:var(--ac)}
+.sidebar{background:var(--surface);border-right:1px solid var(--border);overflow-y:auto;padding:14px 8px}
+.slbl{font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:1.5px;color:var(--soft);padding:0 8px;margin-bottom:7px}
+.ani{display:flex;align-items:center;gap:9px;padding:9px 9px;border-radius:10px;cursor:pointer;border:1px solid transparent;margin-bottom:2px;transition:background .15s}.ani:hover{background:var(--bg)}.ani.on{background:var(--ac-bg);border-color:color-mix(in srgb,var(--ac) 20%,transparent)}
+.ai-ic{width:34px;height:34px;border-radius:9px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;transition:background .3s}.ani.on .ai-ic{background:var(--ac-dim)}
+.ai-nm{font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:1px;transition:color .3s}.ani.on .ai-nm{color:var(--ac)}
+.ai-rl{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--soft);text-transform:uppercase;letter-spacing:.6px}
+.sdot{width:7px;height:7px;border-radius:50%;background:#10b981;flex-shrink:0;margin-left:auto}
+.sdiv{height:1px;background:var(--border);margin:10px 0}
+.sut{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:8px;cursor:pointer;font-size:12.5px;color:var(--muted);transition:background .15s}.sut:hover{background:var(--bg);color:var(--ink)}
+.main{overflow-y:auto;background:var(--bg);display:flex;flex-direction:column}
+.ah{background:var(--surface);border-bottom:1px solid var(--border);padding:18px 24px 0}
+.ah-top{display:flex;align-items:flex-start;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.av{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;border:1.5px solid color-mix(in srgb,var(--ac) 25%,transparent);background:var(--ac-bg);box-shadow:0 4px 14px var(--ac-dim);transition:all .3s}
+.atb{flex:1;min-width:0}
+.acd{font-size:24px;font-weight:800;letter-spacing:-1px;color:var(--ac);line-height:1;margin-bottom:2px;transition:color .3s}
+.afl{font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:500}
+.ads{font-size:13px;color:var(--muted);line-height:1.6;max-width:580px}
+.aac{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.tabs{display:flex;gap:0;overflow-x:auto}
+.tab{padding:9px 16px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .15s;user-select:none}.tab:hover{color:var(--ink)}.tab.on{color:var(--ac);border-bottom-color:var(--ac)}
+.cb{padding:22px 24px;flex:1}
+.panel{display:none;animation:fi .22s ease}.panel.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:860px){.g2,.g3{grid-template-columns:1fr}}
+.cc{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:16px 18px}
+.cct{font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:13px;display:flex;align-items:center;gap:6px}
+.ccb{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:9px;padding:2px 6px;border-radius:999px;background:var(--ac-dim);color:var(--ac);text-transform:uppercase;letter-spacing:.8px}
+.fl{margin-bottom:12px}.fl:last-child{margin-bottom:0}
+.fll{font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--soft);margin-bottom:4px}
+.fi{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:7px 10px;font-size:13px;color:var(--ink);font-family:'Outfit',sans-serif;outline:none;transition:border-color .15s,box-shadow .15s}.fi:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--ac-dim)}.fi.mn{font-family:'JetBrains Mono',monospace;font-size:12px}
+textarea.fi{resize:vertical;min-height:65px;line-height:1.6}
+.fsl{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:7px 10px;font-size:13px;color:var(--ink);font-family:'Outfit',sans-serif;cursor:pointer;outline:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%2394a3b8' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px;transition:border-color .15s}.fsl:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--ac-dim)}
+.thr{margin-bottom:14px}.thr-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.thr-l{font-size:12.5px;color:var(--ink2);font-weight:500}.thr-v{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--ac)}
+.thr-tk{height:6px;background:var(--bg);border-radius:999px;overflow:hidden;border:1px solid var(--border)}.thr-f{height:100%;border-radius:999px;background:var(--ac);transition:width .3s,background .3s}
+.trow{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)}.trow:last-child{border-bottom:none}
+.tri{flex:1;padding-right:10px}.tr-n{font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:2px}.tr-d{font-size:11.5px;color:var(--soft);line-height:1.5}
+.tog{width:36px;height:20px;border-radius:999px;background:var(--border2);position:relative;cursor:pointer;transition:background .2s;flex-shrink:0}.tog.on{background:var(--ac)}.tog::after{content:'';width:14px;height:14px;border-radius:50%;background:#fff;position:absolute;top:3px;left:3px;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}.tog.on::after{left:19px}
+.xtl{display:flex;flex-direction:column;gap:6px}
+.xi{display:flex;align-items:center;gap:9px;padding:8px 11px;background:var(--bg);border:1px solid var(--border);border-radius:8px;font-size:12.5px;color:var(--ink2);transition:border-color .15s}.xi:hover{border-color:var(--ac)}
+.xd{width:6px;height:6px;border-radius:50%;background:var(--ac);flex-shrink:0}
+.xx{margin-left:auto;font-size:14px;cursor:pointer;opacity:.3;transition:opacity .15s}.xx:hover{opacity:1;color:#ef4444}
+.xadd{display:flex;gap:7px;align-items:center;margin-top:8px}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:9px}
+.tc{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 13px;transition:border-color .15s,box-shadow .15s}.tc:hover{border-color:var(--ac);box-shadow:0 2px 8px var(--ac-dim)}.tc.off{opacity:.45}
+.tn{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:var(--ac);margin-bottom:4px;word-break:break-all}
+.td{font-size:11.5px;color:var(--muted);line-height:1.5;margin-bottom:8px}
+.tf{display:flex;align-items:center;justify-content:space-between}.tm{font-family:'JetBrains Mono',monospace;font-size:9px;padding:2px 6px;border-radius:4px;background:var(--ac-dim);color:var(--ac);text-transform:uppercase}
+.fc{background:var(--bg);border:1px solid var(--border);border-radius:11px;padding:20px;overflow-x:auto}
+.fnw{display:flex;align-items:center;min-width:max-content}
+.fnb{width:100px;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:10px;cursor:pointer;transition:all .15s;text-align:center}.fnb:hover,.fnb.sel{border-color:var(--ac);box-shadow:0 2px 10px var(--ac-dim);background:var(--ac-bg)}
+.fne{font-size:20px;margin-bottom:4px}.fnl{font-size:11px;font-weight:700;color:var(--ink2)}.fnt{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--soft);margin-top:2px;text-transform:uppercase}
+.far{width:32px;height:2px;background:var(--border2);position:relative;flex-shrink:0;margin:0 3px}.far::after{content:'';position:absolute;right:-4px;top:-4px;width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:6px solid var(--border2)}.far.c{background:repeating-linear-gradient(90deg,#d97706 0,#d97706 4px,transparent 4px,transparent 8px)}.far.c::after{border-left-color:#d97706}
+.fap{width:30px;height:30px;border-radius:7px;border:1.5px dashed var(--border2);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--soft);cursor:pointer;margin-left:6px;transition:all .15s}.fap:hover{border-color:var(--ac);color:var(--ac)}
+.ml{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;background:var(--bg);border:1px solid var(--border);border-radius:10px;transition:border-color .15s;margin-bottom:8px}.ml:hover{border-color:var(--ac)}
+.mli{width:36px;height:36px;border-radius:9px;background:var(--ac-dim);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;transition:background .3s}
+.mln{font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:2px}.mld{font-size:12px;color:var(--muted);line-height:1.5}.mlm{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ac);white-space:nowrap}
+.gr{display:flex;align-items:flex-start;gap:11px;padding:12px 13px;background:var(--bg);border:1px solid var(--border);border-radius:10px;margin-bottom:8px}
+.gri{font-size:18px;flex-shrink:0}.grn{font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:2px}.grd{font-size:12px;color:var(--muted);line-height:1.5}
+.grs{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10px;padding:2px 7px;border-radius:999px;white-space:nowrap;flex-shrink:0}
+.grs.on{background:#f0fdf4;color:#16a34a;border:1px solid #86efac}.grs.warn{background:#fffbeb;color:#d97706;border:1px solid #fcd34d}.grs.off{background:#f8fafc;color:var(--soft);border:1px solid var(--border)}
+.ft{width:100%;border-collapse:collapse}.ft th{font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--soft);padding:7px 11px;text-align:left;border-bottom:1px solid var(--border)}
+.ft td{padding:9px 11px;border-bottom:1px solid var(--border);font-size:12.5px;color:var(--ink2);vertical-align:top}.ft tr:last-child td{border-bottom:none}.ft tr:hover td{background:var(--bg)}
+.ss{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.sb{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:13px 15px;text-align:center}
+.sv{font-size:24px;font-weight:800;color:var(--ac);letter-spacing:-1px;line-height:1;margin-bottom:3px;transition:color .3s}
+.sl{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--soft);text-transform:uppercase;letter-spacing:1px}
+.scm{background:#0f172a;border-radius:9px;padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.9;color:#94a3b8;overflow-x:auto}
+.scm .k{color:#7dd3fc}.scm .v{color:#86efac}.scm .s{color:#fca5a5}.scm .n{color:#fcd34d}.scm .b{color:#c4b5fd}
+.cr{display:flex;align-items:center;gap:11px;padding:8px 0;border-bottom:1px solid var(--border)}.cr:last-child{border-bottom:none}
+.ct{font-family:'JetBrains Mono',monospace;font-size:10px;padding:2px 7px;border-radius:4px;font-weight:600;min-width:30px;text-align:center}
+.cm{font-size:12.5px;color:var(--ink2);flex:1}.cp{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ac);font-weight:600}.cu{font-size:11px;color:var(--soft);text-align:right;max-width:180px}
+.ir{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.ip{display:flex;align-items:center;gap:5px;background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:5px 10px;font-size:12px;color:var(--muted)}.ip strong{color:var(--ink2);font-weight:600}
+.sub{font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.65}
+.mb16{margin-bottom:16px}
+.savebar{background:var(--surface);border-top:1px solid var(--border);padding:11px 24px;display:flex;align-items:center;gap:10px;position:sticky;bottom:0;z-index:50}
+.sbm{font-size:12px;color:var(--muted);flex:1}
+.tl{display:flex;flex-wrap:wrap;gap:5px}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:6px;font-size:11.5px;font-weight:600;border:1px solid color-mix(in srgb,var(--ac) 25%,transparent);background:var(--ac-dim);color:var(--ac)}
+.tagx{font-size:12px;cursor:pointer;opacity:.6}.tagx:hover{opacity:1}
+.taga{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:6px;font-size:11.5px;font-weight:600;border:1px dashed var(--border2);color:var(--soft);cursor:pointer;background:transparent;transition:all .15s}.taga:hover{border-color:var(--ac);color:var(--ac)}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+  <div class="logo">CxFirst<span>.ai</span></div>
+  <div class="sep"></div>
+  <div class="bc">Platform <span>›</span> Agents <span>›</span> <span class="cur" id="bc">ARIA</span></div>
+  <div class="tr">
+    <div class="lb"><div class="ld"></div> All 5 Agents Live</div>
+    <button class="btn bg">🧪 Simulate</button>
+    <button class="btn bg">📋 Logs</button>
+    <button class="btn bp">Save Changes</button>
+  </div>
+</header>
+
+<nav class="rail">
+  <div class="ri on">🤖</div>
+  <div class="ri">🎫</div>
+  <div class="ri">🗺️</div>
+  <div class="ri">📊</div>
+  <div class="ri">🔌</div>
+  <div style="margin-top:auto"></div>
+  <div class="ri">⚙️</div>
+</nav>
+
+<aside class="sidebar">
+  <div class="slbl">5 Agents</div>
+  <div class="ani on" data-a="aria" onclick="go('aria')"><div class="ai-ic">🎙️</div><div><div class="ai-nm">ARIA</div><div class="ai-rl">Voice Agent</div></div><div class="sdot"></div></div>
+  <div class="ani" data-a="vera" onclick="go('vera')"><div class="ai-ic">📋</div><div><div class="ai-nm">VERA</div><div class="ai-rl">CRM Agent</div></div><div class="sdot"></div></div>
+  <div class="ani" data-a="dex" onclick="go('dex')"><div class="ai-ic">🎯</div><div><div class="ai-nm">DEX</div><div class="ai-rl">Dispatcher</div></div><div class="sdot"></div></div>
+  <div class="ani" data-a="pulse" onclick="go('pulse')"><div class="ai-ic">🔍</div><div><div class="ai-nm">PULSE</div><div class="ai-rl">Tracker</div></div><div class="sdot"></div></div>
+  <div class="ani" data-a="nova" onclick="go('nova')"><div class="ai-ic">📣</div><div><div class="ai-nm">NOVA</div><div class="ai-rl">Comms Agent</div></div><div class="sdot"></div></div>
+  <div class="sdiv"></div>
+  <div class="slbl">Platform</div>
+  <div class="sut"><span>🔌</span> Integrations</div>
+  <div class="sut"><span>📚</span> Tool Registry</div>
+  <div class="sut"><span>🛡️</span> Guardrails</div>
+  <div class="sut"><span>🔐</span> Security</div>
+</aside>
+
+<main class="main">
+  <div class="ah">
+    <div class="ah-top">
+      <div class="av" id="av">🎙️</div>
+      <div class="atb">
+        <div class="acd" id="acd">ARIA</div>
+        <div class="afl" id="afl">Voice Agent · Last modified 2d ago by admin@nykaa.com</div>
+        <div class="ads" id="ads">Handles all inbound customer calls. Understands intent via NLU, detects emotion, verifies identity, and produces a structured brief passed to VERA.</div>
+      </div>
+      <div class="aac">
+        <div class="lb" style="font-size:10px"><div class="ld"></div> Active</div>
+        <button class="btn bg">⏸ Pause</button>
+      </div>
+    </div>
+    <div class="tabs" id="tabs">
+      <div class="tab on" data-t="overview" onclick="tab(this,'overview')">Overview</div>
+      <div class="tab" data-t="sop" onclick="tab(this,'sop')">SOP Flows</div>
+      <div class="tab" data-t="tools" onclick="tab(this,'tools')">Tool Calling</div>
+      <div class="tab" data-t="memory" onclick="tab(this,'memory')">Memory</div>
+      <div class="tab" data-t="guardrails" onclick="tab(this,'guardrails')">Guardrails</div>
+      <div class="tab" data-t="feedback" onclick="tab(this,'feedback')">Feedback Loop</div>
+      <div class="tab" data-t="costs" onclick="tab(this,'costs')">Cost Config</div>
+    </div>
+  </div>
+  <div class="cb" id="cb"></div>
+  <div class="savebar">
+    <div class="sbm">Changes to <strong id="sbn">ARIA</strong> are unsaved · Last saved 2 days ago</div>
+    <button class="btn bg">Reset</button>
+    <button class="btn bg">Save Draft</button>
+    <button class="btn bp">Deploy to Production →</button>
+  </div>
+</main>
+</div>
+<script>
+const A={
+  aria:{name:'ARIA',emoji:'🎙️',role:'Voice Agent',color:'#e11d6a',bg:'#fff0f5',dim:'rgba(225,29,106,.10)',
+    desc:'Handles all inbound customer calls. Understands intent via NLU, detects emotion, verifies identity, and produces a structured brief passed to VERA. The customer\'s only point of contact in the system.',
+    stats:[{v:'38',l:'Calls Today'},{v:'94%',l:'Auto-resolved'},{v:'1m 42s',l:'Avg Duration'},{v:'4.7★',l:'Voice CSAT'}],
+    model:'claude-sonnet-4-6',fallback:'claude-haiku-4-5',style:'Warm & Friendly',
+    greeting:'"Hi! You\'ve reached Nykaa Support. I\'m ARIA, your beauty assistant. How can I help you today?"',
+    thresholds:[{l:'Auto-resolve (no clarification)',v:'≥ 80%',w:'80%'},{l:'Ask clarifying question',v:'60–79%',w:'60%'},{l:'Escalate to human',v:'< 60%',w:'40%'}],
+    toggles:[{n:'Auto Language Detection',d:'Detects language from first 2 sentences and switches response language.',on:true},{n:'Sentiment Monitoring',d:'Real-time emotion scoring per turn. Flags frustration > −0.6 to VERA.',on:true},{n:'Voice Interruption Handling',d:'Customer can interrupt mid-sentence. ARIA pauses and re-listens.',on:true},{n:'Call Recording Consent',d:'Plays consent notice before recording begins. Required for TRAI compliance.',on:true},{n:'Silence-based Fallback',d:'8s silence = assumes drop, auto-sends WhatsApp follow-up.',on:false}],
+    triggers:['Keywords: "legal", "police", "court", "consumer forum"','Refund amount > ₹5,000 mentioned','Sentiment score < −0.85','Repeat contact 3× same issue within 7 days'],
+    flows:[
+      {name:'Delivery Delay SOP',intent:'delivery_delay',steps:[{e:'📞',l:'Greet + Auth',t:'ACTION'},{e:'🔍',l:'Check Order',t:'TOOL'},{e:'⚖️',l:'Check Tier',t:'COND'},{e:'🔁',l:'Offer Re-dispatch',t:'ACTION'},{e:'📨',l:'Handoff VERA',t:'HANDOFF'}]},
+      {name:'Wrong Item SOP',intent:'wrong_item',steps:[{e:'📞',l:'Greet + Auth',t:'ACTION'},{e:'📦',l:'Verify Order',t:'TOOL'},{e:'📸',l:'Request Photo',t:'ACTION'},{e:'🔄',l:'Offer Replace',t:'ACTION'},{e:'📨',l:'Handoff VERA',t:'HANDOFF'}]},
+      {name:'Return Request',intent:'return_request',steps:[{e:'📞',l:'Greet + Auth',t:'ACTION'},{e:'📋',l:'Check Policy',t:'TOOL'},{e:'⚖️',l:'Eligible?',t:'COND'},{e:'🏷️',l:'Gen Label',t:'TOOL'},{e:'📨',l:'Handoff VERA',t:'HANDOFF'}]}
+    ],
+    tools:[{n:'lookup_customer',d:'Retrieve customer profile, tier, preferences from Customer DB.',m:'GET',on:true},{n:'verify_otp',d:'Send and verify OTP for identity confirmation via SMS.',m:'POST',on:true},{n:'get_order_status',d:'Fetch live order + tracking status from logistics API.',m:'GET',on:true},{n:'get_order_history',d:'Retrieve last 12 months of customer orders for context.',m:'GET',on:true},{n:'detect_intent',d:'Secondary intent classification for multi-issue detection.',m:'POST',on:true},{n:'transfer_to_human',d:'Route call to live human agent with full context handoff.',m:'POST',on:true}],
+    memory:[{i:'💬',n:'Working Memory (In-session)',d:'Full conversation transcript + tool results in context as call progresses. Rolling buffer — older turns summarised by Haiku to free tokens.',m:'Max 16k tokens'},{i:'🗂️',n:'Episodic Memory (Cross-session)',d:'After each resolved ticket, a structured memory record written to customer profile: issue, resolution, sentiment arc, compensation. Injected on next contact.',m:'Redis + MongoDB'},{i:'📚',n:'Semantic Memory (Brand SOP)',d:'Vector store of brand SOPs, policy docs, FAQs. ARIA retrieves relevant chunks before each response turn via cosine similarity search.',m:'Pinecone · top-k=5'}],
+    guardrails:[{i:'🛡️',n:'Factual Grounding Check',d:'Any ETA, amount, or availability claim must trace to a tool_result in the same context window. Ungrounded claims blocked and rephrased.',s:'on'},{i:'🚫',n:'Policy Enforcer',d:'Rule engine checks every proposed ARIA action against brand config. "Never promise delivery time without a confirmed logistics tool call."',s:'on'},{i:'🔍',n:'Output Schema Validator',d:'ARIA\'s handoff JSON to VERA validated against strict schema before publishing to Kafka. Malformed outputs trigger a retry.',s:'on'},{i:'👤',n:'Human-in-the-Loop',d:'Actions above risk threshold (refund > ₹5k, same-day promise) require human approval or second-agent confirmation.',s:'warn'},{i:'🔒',n:'PII Masking',d:'Customer name, phone, address tokenised before LLM API call. Unmasked on return. PII never leaves your cloud in plaintext.',s:'on'}],
+    feedback:[{m:'CSAT < 3',a:'Tag call for weekly human review. Root cause categorised. ARIA prompt updated if pattern found.',c:'Weekly'},{m:'Human Override',a:'Modal captures override reason. Stored as training pair. Fed into next prompt refinement cycle.',c:'Real-time'},{m:'Escalation Rate > 15%',a:'Auto-alert to admin. Confidence threshold review. A/B test new threshold on 10% traffic.',c:'Daily'},{m:'Intent Mismatch (VERA correction)',a:'When VERA re-categorises a ticket from ARIA\'s intent — logged as mismatch. Feeds NLU retraining dataset.',c:'Per-ticket'}],
+    costs:[{t:'P1',m:'claude-sonnet-4-6',p:'~₹1.20/call',u:'Full reasoning, multi-turn, high confidence'},{t:'P2',m:'claude-sonnet-4-6',p:'~₹0.90/call',u:'Standard multi-turn conversation'},{t:'P3',m:'claude-haiku-4-5',p:'~₹0.18/call',u:'Simple queries, FAQ, order status'},{t:'P4',m:'claude-haiku-4-5',p:'~₹0.12/call',u:'Scripted one-turn resolutions'}],
+    schema:'{\n  <span class="k">"ticket_id"</span>: <span class="s">"TKT-67821"</span>,\n  <span class="k">"intent"</span>: <span class="s">"delivery_delay"</span>,\n  <span class="k">"urgency"</span>: <span class="s">"HIGH"</span>,\n  <span class="k">"sentiment"</span>: <span class="n">-0.72</span>,\n  <span class="k">"auth_verified"</span>: <span class="b">true</span>,\n  <span class="k">"confidence"</span>: <span class="n">0.94</span>,\n  <span class="k">"entities"</span>: { <span class="k">"order_id"</span>: <span class="s">"NYK-88731"</span> }\n}'
+  },
+  vera:{name:'VERA',emoji:'📋',role:'CRM Agent',color:'#7c3aed',bg:'#f5f0ff',dim:'rgba(124,58,237,.10)',
+    desc:'Receives ARIA\'s structured brief and creates enriched CRM tickets. Applies priority scoring, pulls customer history, sets SLA deadlines, and writes a context note for DEX. Zero human involvement.',
+    stats:[{v:'38',l:'Tickets Created'},{v:'3',l:'P1 Flagged'},{v:'14s',l:'Avg Create Time'},{v:'0',l:'Duplicates'}],
+    model:'claude-haiku-4-5',fallback:'Rule engine (no LLM)',style:'Automated · Headless',
+    greeting:'N/A — headless agent, no voice persona.',
+    thresholds:[{l:'P1 priority score threshold',v:'≥ 8/10',w:'80%'},{l:'Duplicate detection confidence',v:'≥ 85%',w:'85%'},{l:'LLM history summariser trigger',v:'> 20 orders',w:'65%'}],
+    toggles:[{n:'Auto-Duplicate Detection',d:'Same customer + order has open ticket → merge, not create.',on:true},{n:'History Summarisation (LLM)',d:'Customer with > 20 past orders/tickets summarised to 3 sentences before passing to DEX.',on:true},{n:'SLA Auto-Clock',d:'Starts SLA countdown immediately on ticket creation. Pauses outside hours for P3/P4.',on:true},{n:'Gold Tier Auto-Escalation',d:'Gold customers with P1 issues auto-flagged to ops lead Slack channel.',on:true},{n:'Cross-ticket Pattern Linking',d:'Links tickets sharing same root cause tag in last 72 hours as a cluster.',on:false}],
+    triggers:['Priority score ≥ 9 auto-notifies ops lead via Slack','Customer with > 3 open tickets simultaneously → flag as VIP','Any ticket tagged "legal" or "fraud" → CC compliance team','CRM API failure on create → store locally, retry ×3, then alert ops'],
+    flows:[
+      {name:'Ticket Creation SOP',intent:'all_intents',steps:[{e:'📥',l:'Receive Brief',t:'ACTION'},{e:'🔍',l:'Check Duplicate',t:'TOOL'},{e:'📊',l:'Score Priority',t:'COND'},{e:'📚',l:'Pull History',t:'TOOL'},{e:'📋',l:'Create Ticket',t:'TOOL'},{e:'📨',l:'Publish to DEX',t:'HANDOFF'}]},
+      {name:'Enrichment SOP',intent:'enrichment',steps:[{e:'👤',l:'Load Customer',t:'TOOL'},{e:'🏷️',l:'Apply Tags',t:'ACTION'},{e:'⏱️',l:'Set SLA Clock',t:'ACTION'},{e:'✍️',l:'Write DEX Note',t:'ACTION'},{e:'📨',l:'Emit Kafka',t:'HANDOFF'}]}
+    ],
+    tools:[{n:'check_duplicate_ticket',d:'Query open tickets by customer_id + order_id. Returns existing ticket ID if found.',m:'GET',on:true},{n:'create_crm_ticket',d:'Create new support ticket in brand CRM (Zendesk/Salesforce adapter).',m:'POST',on:true},{n:'get_customer_history',d:'Full order + ticket history. LLM-summarised if > 20 records.',m:'GET',on:true},{n:'calculate_priority_score',d:'Rule engine: scores ticket 1–10 based on tier, sentiment, delay, complaint history.',m:'POST',on:true},{n:'set_sla_deadline',d:'Calculates SLA deadline based on priority + business hours. Schedules PULSE trigger.',m:'POST',on:true},{n:'notify_ops_lead',d:'Sends Slack/email alert to ops lead for P1 Gold-tier tickets.',m:'POST',on:true}],
+    memory:[{i:'📋',n:'Working Memory',d:'ARIA\'s full handoff brief + all tool results retained in context for ticket creation duration. Cleared after Kafka publish.',m:'Single-session'},{i:'🗂️',n:'Customer Profile Cache',d:'After first lookup, customer profile cached in Redis for 30 min. Prevents repeated DB calls for multi-ticket customers.',m:'Redis · TTL 30m'},{i:'🏷️',n:'Tag Vocabulary Store',d:'All approved tags stored per brand. VERA never invents tags — must match approved vocabulary. Admins extend via UI.',m:'PostgreSQL'}],
+    guardrails:[{i:'🔄',n:'Idempotency Key',d:'Every create_crm_ticket call carries a unique key. Retrying the same call never creates a duplicate ticket.',s:'on'},{i:'📊',n:'Priority Score Explainability',d:'Every P1 decision logged with full breakdown: which rules fired, contributing scores. Auditable by ops team.',s:'on'},{i:'🧮',n:'SLA Config Validation',d:'Before setting deadline, VERA validates brand SLA config is loaded and non-expired. If missing → default applied + admin alerted.',s:'on'},{i:'🔐',n:'CRM Write Permission Check',d:'VERA verifies write permission to brand CRM before attempting ticket creation. Auth token validity checked at startup.',s:'on'},{i:'⚠️',n:'Partial Creation Recovery',d:'If ticket created in CRM but Kafka publish fails → ticket marked "orphaned". PULSE re-triggers within 5 min.',s:'warn'}],
+    feedback:[{m:'DEX re-categorisation',a:'When DEX overrides VERA\'s category tag, logged as mismatch. Priority scoring rules updated if pattern is consistent.',c:'Weekly'},{m:'SLA breach on P1 tickets',a:'Traces to priority scoring accuracy. Threshold rule tightened if P2 should have been P1.',c:'Daily'},{m:'Duplicate rate > 2%',a:'Detection threshold reduced. Cache TTL extended. Admin alerted immediately.',c:'Real-time'},{m:'CRM API errors > 0.5%',a:'Integration health alert. Retry policy reviewed. Ops escalation if errors persist > 15 min.',c:'Real-time'}],
+    costs:[{t:'History',m:'claude-haiku-4-5',p:'~₹0.04/call',u:'Only when history > 20 records'},{t:'Tags',m:'Rule engine (no LLM)',p:'₹0.00/call',u:'Deterministic rules — always'},{t:'DEX Note',m:'claude-haiku-4-5',p:'~₹0.06/call',u:'One-paragraph context note per ticket'}],
+    schema:'{\n  <span class="k">"ticket_id"</span>: <span class="s">"TKT-67821"</span>,\n  <span class="k">"priority"</span>: <span class="s">"P1"</span>,\n  <span class="k">"sla_deadline"</span>: <span class="s">"2024-03-11T14:22:00Z"</span>,\n  <span class="k">"category"</span>: <span class="s">"delivery_delay"</span>,\n  <span class="k">"tags"</span>: <span class="b">["logistics","gold_customer"]</span>,\n  <span class="k">"dispatcher_note"</span>: <span class="s">"Same-day needed. Check Bangalore hubs."</span>,\n  <span class="k">"score"</span>: { <span class="k">"tier"</span>: <span class="n">2</span>, <span class="k">"sentiment"</span>: <span class="n">2</span>, <span class="k">"delay"</span>: <span class="n">3</span> }\n}'
+  },
+  dex:{name:'DEX',emoji:'🎯',role:'Dispatcher Agent',color:'#059669',bg:'#ecfdf5',dim:'rgba(5,150,105,.10)',
+    desc:'Reads VERA\'s enriched ticket, queries live external APIs, detects systemic patterns, and routes to the correct team or auto-resolution pipeline. Builds a fallback plan for every ticket.',
+    stats:[{v:'100%',l:'Route Accuracy'},{v:'1',l:'Systemic Flags'},{v:'22s',l:'Avg Route Time'},{v:'2',l:'Fallbacks Used'}],
+    model:'claude-sonnet-4-6',fallback:'Rule-based routing tree',style:'Analytical · Headless',
+    greeting:'N/A — headless agent.',
+    thresholds:[{l:'Pattern detection (systemic flag)',v:'≥ 3 / 72h',w:'75%'},{l:'LLM routing vs rule-based',v:'Confidence < 70%',w:'60%'},{l:'Fallback activation',v:'Primary plan fails × 2',w:'40%'}],
+    toggles:[{n:'External API Routing Intelligence',d:'Queries logistics APIs before routing. Falls back to rule-based if API unavailable.',on:true},{n:'Systemic Pattern Detection',d:'Groups tickets by root cause + geography. ≥ 3 matches = systemic flag.',on:true},{n:'Workload-Aware Routing',d:'Reads team queue depth. Will not route to team at > 90% capacity.',on:true},{n:'LLM Fallback for Complex Cases',d:'When rule engine confidence < 70%, escalates routing decision to full LLM reasoning.',on:true},{n:'Auto Fallback Plan Generation',d:'Pre-computes fallback plan stored on ticket for every routing decision.',on:true}],
+    triggers:['Systemic flag raised → route to ops command centre, not individual team','All matching teams at > 90% capacity → overflow queue','External API down > 2 min → switch to rule-based + alert ops','Routing confidence < 40% → human dispatcher notified immediately'],
+    flows:[
+      {name:'Standard Routing SOP',intent:'all_tickets',steps:[{e:'📥',l:'Read Ticket',t:'ACTION'},{e:'🔗',l:'Query Logistics',t:'TOOL'},{e:'🔍',l:'Pattern Check',t:'COND'},{e:'⚖️',l:'Score Teams',t:'ACTION'},{e:'🎯',l:'Route Ticket',t:'TOOL'},{e:'🛡️',l:'Build Fallback',t:'ACTION'},{e:'📨',l:'Publish PULSE',t:'HANDOFF'}]},
+      {name:'Systemic Issue SOP',intent:'systemic_flag',steps:[{e:'🚨',l:'Systemic Flag',t:'COND'},{e:'📊',l:'Cluster Tickets',t:'TOOL'},{e:'📣',l:'Alert Ops',t:'ACTION'},{e:'📨',l:'War Room Route',t:'HANDOFF'}]}
+    ],
+    tools:[{n:'get_order_status',d:'Live logistics API — Delhivery, Bluedart, Ecom Express.',m:'GET',on:true},{n:'get_hub_proximity',d:'Given customer pincode, returns nearest hubs + distance + same-day window.',m:'GET',on:true},{n:'check_team_workload',d:'Returns current queue depth + capacity for each routing team.',m:'GET',on:true},{n:'search_similar_tickets',d:'Vector similarity search for tickets with same root cause in last 72h.',m:'POST',on:true},{n:'assign_ticket_to_team',d:'Writes routing decision to CRM. Notifies team lead via Slack.',m:'POST',on:true},{n:'store_fallback_plan',d:'Persists fallback plan (store pickup, refund, escalation) on the ticket record.',m:'POST',on:true}],
+    memory:[{i:'🗺️',n:'Operational Knowledge Base',d:'Vector store of known patterns: logistics quirks, hub outage history, PIN error clusters. Queried before every routing decision.',m:'Pinecone · top-k=10'},{i:'📊',n:'Team Performance Cache',d:'Rolling 24h avg resolution time per team. DEX weights routing — slow teams get fewer P1 tickets.',m:'Redis · TTL 24h'},{i:'🔗',n:'API Response Cache',d:'Logistics API responses cached for 60s per order_id. Prevents duplicate external calls.',m:'Redis · TTL 60s'}],
+    guardrails:[{i:'✅',n:'Route Validation',d:'Before publishing, DEX validates: target team exists, is active, has capacity, and is authorised for the ticket\'s priority level.',s:'on'},{i:'🔁',n:'API Timeout + Retry',d:'External API calls timeout at 2s. Auto-retry ×2. If still failing → fallback to cached status + flag for review.',s:'on'},{i:'🗃️',n:'Idempotent Routing',d:'Same ticket cannot be routed twice. Duplicate route request checked in CRM before re-assigning.',s:'on'},{i:'🧠',n:'LLM Reasoning Audit Trail',d:'When DEX uses LLM for routing, full reasoning chain logged: tools called, reasoning, final decision. Required for regulated brands.',s:'warn'},{i:'🔒',n:'Fallback Policy Enforcement',d:'Fallback plans validated against brand\'s fallback policy config before committing.',s:'on'}],
+    feedback:[{m:'Human re-routing',a:'Override reason captured. Routing weight for that team adjusted in next 24h cycle.',c:'Real-time'},{m:'SLA breach on routed tickets',a:'Traces to routing decision quality. Algorithm penalises that path for similar tickets.',c:'Daily'},{m:'Pattern detection precision',a:'Compare flagged vs confirmed systemic issues. Tune clustering threshold on false positive rate.',c:'Weekly'},{m:'API cache hit rate < 60%',a:'Cache TTL too short. Extended in 30s increments until hit rate > 80%.',c:'Daily'}],
+    costs:[{t:'Simple',m:'Rule engine (no LLM)',p:'₹0.00/call',u:'Intent matches a known routing rule exactly'},{t:'Complex',m:'claude-sonnet-4-6',p:'~₹0.80/call',u:'Ambiguous intent or multiple routing options'},{t:'Pattern',m:'Vector + claude-haiku-4-5',p:'~₹0.15/call',u:'Cluster matching across ticket group'}],
+    schema:'{\n  <span class="k">"ticket_id"</span>: <span class="s">"TKT-67821"</span>,\n  <span class="k">"routed_to"</span>: <span class="s">"team:logistics_escalation"</span>,\n  <span class="k">"root_cause"</span>: <span class="s">"pin_scan_error_last_mile"</span>,\n  <span class="k">"fallback"</span>: { <span class="k">"type"</span>: <span class="s">"store_pickup"</span>, <span class="k">"credit"</span>: <span class="n">200</span> },\n  <span class="k">"systemic_flag"</span>: <span class="b">false</span>,\n  <span class="k">"confidence"</span>: <span class="n">0.91</span>\n}'
+  },
+  pulse:{name:'PULSE',emoji:'🔍',role:'Tracker Agent',color:'#d97706',bg:'#fffbeb',dim:'rgba(217,119,6,.10)',
+    desc:'Watches every open ticket against its SLA clock. Detects stalled progress, fires escalations through a configurable ladder, listens to delivery webhooks, and triggers NOVA when there is news to share.',
+    stats:[{v:'142',l:'Tickets Watching'},{v:'94%',l:'SLA On Track'},{v:'0',l:'SLA Breached'},{v:'5',l:'Pings Sent Today'}],
+    model:'claude-haiku-4-5 (alerts only)',fallback:'Rule-based alert system',style:'Monitoring Daemon',
+    greeting:'N/A — background daemon process.',
+    thresholds:[{l:'P1 stall detection (no update)',v:'> 30 min',w:'70%'},{l:'P2 stall detection',v:'> 90 min',w:'55%'},{l:'SLA pre-breach warning',v:'T − 30 minutes',w:'85%'}],
+    toggles:[{n:'SLA Pre-breach Alerts',d:'Alerts ops 30 minutes before SLA breach. Configurable lead time per priority.',on:true},{n:'Delivery Webhook Listener',d:'Subscribes to Delhivery, Bluedart webhooks. On delivery confirmation → auto-close ticket.',on:true},{n:'Escalation Ladder Auto-fire',d:'Escalates L1→L2→L3 automatically if no acknowledgement within timeout.',on:true},{n:'Business Hours SLA Pause',d:'SLA clock pauses outside hours for P3/P4. P1/P2 always run 24×7.',on:true},{n:'Auto-close on Delivery',d:'Delivery confirmed AND no complaint within 2 hours → auto-close.',on:true}],
+    triggers:['L1 ping: assigned team (3 max pings, 10 min apart)','L2 ping: team lead if L1 unacknowledged after 3 pings','L3 ping: dept head if L2 unacknowledged after 2 pings','L4: activate DEX fallback plan + NOVA customer alert','SLA breach: ops command centre Slack alert + ticket flagged red'],
+    flows:[
+      {name:'SLA Watch Cycle',intent:'monitoring',steps:[{e:'⏱️',l:'Scan Deadlines',t:'ACTION'},{e:'⚖️',l:'Stall Check',t:'COND'},{e:'📡',l:'Ping Team',t:'TOOL'},{e:'⚖️',l:'Ack Received?',t:'COND'},{e:'🔺',l:'Escalate L2',t:'ACTION'},{e:'📨',l:'Alert NOVA',t:'HANDOFF'}]},
+      {name:'Delivery Webhook',intent:'webhook',steps:[{e:'📦',l:'Webhook In',t:'ACTION'},{e:'✅',l:'Verify HMAC',t:'TOOL'},{e:'📋',l:'Update Ticket',t:'TOOL'},{e:'📨',l:'Trigger NOVA',t:'HANDOFF'}]}
+    ],
+    tools:[{n:'scan_sla_deadlines',d:'Reads all open ticket SLA deadlines from Redis sorted set. Returns tickets breaching in < 30 min.',m:'GET',on:true},{n:'send_escalation_ping',d:'Slack/email/SMS ping to assigned team or escalation contact with ticket context.',m:'POST',on:true},{n:'update_ticket_status',d:'Writes new status (on_track/stalled/escalated/resolved) to the CRM.',m:'PATCH',on:true},{n:'activate_fallback_plan',d:'Reads fallback from ticket and triggers DEX to execute it.',m:'POST',on:true},{n:'register_webhook',d:'Admin: registers delivery partner webhook URL with HMAC-SHA256 verification.',m:'POST',on:true},{n:'write_sla_analytics',d:'Appends SLA event (breach/near-breach/resolved) to BigQuery for reporting.',m:'POST',on:true}],
+    memory:[{i:'⏲️',n:'SLA Timer Store',d:'All active SLA deadlines stored in Redis sorted sets (score = deadline timestamp). PULSE scans every 60s. Atomic — no race conditions.',m:'Redis ZSET'},{i:'📜',n:'Escalation Log',d:'Every ping sent, every acknowledgement, every escalation level — written to ticket event log in PostgreSQL. Full audit trail.',m:'PostgreSQL (append-only)'},{i:'📡',n:'Webhook Event Buffer',d:'Incoming delivery webhooks buffered in Kafka topic "delivery.events" before processing. No event lost during PULSE downtime.',m:'Kafka topic'}],
+    guardrails:[{i:'🔏',n:'Webhook Signature Verification',d:'Every incoming webhook must pass HMAC-SHA256 check before PULSE acts on it. Forged webhooks rejected and logged.',s:'on'},{i:'🔔',n:'Ping Frequency Cap',d:'Max 3 pings per ticket before escalating to next level. Prevents alert fatigue. Cap configurable per brand.',s:'on'},{i:'⚖️',n:'Escalation Authority Check',d:'Before L3 escalation, PULSE validates L1 and L2 were both pinged and did not respond within defined windows.',s:'on'},{i:'🔁',n:'Duplicate Escalation Prevention',d:'Idempotency key per escalation prevents PULSE from sending same ping twice on Kafka retry.',s:'on'},{i:'⏰',n:'Auto-Close Safety Window',d:'Auto-close only fires 2 hours after delivery confirmation. Window allows customers to report issues.',s:'warn'}],
+    feedback:[{m:'SLA breach post-mortem',a:'Every breach generates structured post-mortem: escalation level reached, time per stage, which team caused bottleneck.',c:'Per-breach'},{m:'Ping ack rate < 80%',a:'Teams not responding to PULSE pings. Timeout reduced. Team lead briefed. Channel reviewed.',c:'Weekly'},{m:'False positive stall rate > 5%',a:'Stall threshold for that team increased. Reduces noise for ops.',c:'Weekly'},{m:'Webhook failure rate > 2%',a:'Expected webhooks not received. Logistics partner API health check triggered.',c:'Daily'}],
+    costs:[{t:'SLA scan',m:'No LLM — Redis scan',p:'₹0.00/scan',u:'Runs every 60s across all tickets'},{t:'Escalation msgs',m:'claude-haiku-4-5',p:'~₹0.05/alert',u:'Context-aware ping message generation'},{t:'Analytics',m:'No LLM — direct write',p:'₹0.00/write',u:'BigQuery streaming insert'}],
+    schema:'{\n  <span class="k">"ticket_id"</span>: <span class="s">"TKT-67821"</span>,\n  <span class="k">"pulse_event"</span>: <span class="s">"dispatch_confirmed"</span>,\n  <span class="k">"update_source"</span>: <span class="s">"delhivery_webhook"</span>,\n  <span class="k">"eta"</span>: <span class="s">"2024-03-11T16:30:00Z"</span>,\n  <span class="k">"sla_status"</span>: <span class="s">"on_track"</span>,\n  <span class="k">"escalation_level"</span>: <span class="n">0</span>,\n  <span class="k">"nova_trigger"</span>: { <span class="k">"type"</span>: <span class="s">"dispatch_update"</span> }\n}'
+  },
+  nova:{name:'NOVA',emoji:'📣',role:'Comms Agent',color:'#dc4a10',bg:'#fff5f0',dim:'rgba(220,74,16,.10)',
+    desc:'Proactively communicates with customers across their preferred channel at every meaningful ticket event. Personalises tone by tier, applies compensation credits, collects CSAT, and re-opens tickets on negative replies.',
+    stats:[{v:'91',l:'Messages Sent'},{v:'4.8★',l:'Avg CSAT'},{v:'₹1.2k',l:'Credits Issued'},{v:'98%',l:'Delivery Rate'}],
+    model:'claude-sonnet-4-6',fallback:'Template-only mode (no LLM)',style:'Warm · Proactive · Emoji-friendly',
+    greeting:'"Hi [Name]! 🌸 Here\'s an update on your Nykaa order —"',
+    thresholds:[{l:'Personalised vs template message',v:'Gold / Silver tier',w:'70%'},{l:'Auto-compensation trigger',v:'P1 + delay > 24h',w:'80%'},{l:'Re-open ticket on negative reply',v:'Sentiment < −0.4',w:'55%'}],
+    toggles:[{n:'Proactive Updates (no prompt needed)',d:'NOVA sends when PULSE fires events — not when customer asks. Core to the "no hold music" promise.',on:true},{n:'Channel Preference Respect',d:'Reads preferred channel from profile. Fallback: WhatsApp → SMS → Email → Push.',on:true},{n:'Auto-compensation Engine',d:'Applies policy-driven wallet credits automatically. No human below ₹500.',on:true},{n:'Do-Not-Disturb Hours',d:'No messages 10 PM – 8 AM IST. P1 urgent updates can bypass with config flag.',on:true},{n:'CSAT Re-survey Block',d:'If customer already completed CSAT for a ticket, NOVA will not re-send survey on re-open.',on:true}],
+    triggers:['Customer reply sentiment < −0.4 → re-open ticket + escalate human','Compensation request > ₹500 → hold for ops approval','Message delivery failure after 3 retries across 2 channels → ops alert','Customer sends "still not resolved" → re-open regardless of CSAT status'],
+    flows:[
+      {name:'Proactive Update SOP',intent:'pulse_trigger',steps:[{e:'📡',l:'Receive Event',t:'ACTION'},{e:'👤',l:'Load Profile',t:'TOOL'},{e:'⚖️',l:'Tier Tone?',t:'COND'},{e:'✍️',l:'Gen Message',t:'ACTION'},{e:'💬',l:'Send Message',t:'TOOL'},{e:'📊',l:'Log Delivery',t:'ACTION'}]},
+      {name:'Closure + CSAT SOP',intent:'ticket_resolved',steps:[{e:'✅',l:'Receive Resolved',t:'ACTION'},{e:'💳',l:'Apply Credit',t:'TOOL'},{e:'📣',l:'Send Closure',t:'TOOL'},{e:'⭐',l:'Request CSAT',t:'ACTION'},{e:'📊',l:'Log CSAT',t:'TOOL'}]},
+      {name:'Inbound Reply SOP',intent:'customer_reply',steps:[{e:'📥',l:'Receive Reply',t:'ACTION'},{e:'🧠',l:'Classify Reply',t:'ACTION'},{e:'⚖️',l:'Negative?',t:'COND'},{e:'🔁',l:'Re-open Ticket',t:'TOOL'},{e:'👤',l:'Escalate Human',t:'HANDOFF'}]}
+    ],
+    tools:[{n:'send_whatsapp',d:'Send templated or LLM-generated WhatsApp message via Twilio Business API.',m:'POST',on:true},{n:'send_sms',d:'Fallback SMS channel via MSG91 / Fast2SMS.',m:'POST',on:true},{n:'send_email',d:'HTML/text email via SendGrid for formal closures and policy docs.',m:'POST',on:true},{n:'apply_wallet_credit',d:'Apply compensation credit to customer wallet via brand loyalty API.',m:'POST',on:true},{n:'log_csat_response',d:'Write CSAT score + free text to ticket record and analytics DB.',m:'POST',on:true},{n:'reopen_ticket',d:'Re-opens a resolved ticket. Sets status back to "in_progress". Notifies DEX.',m:'POST',on:true}],
+    memory:[{i:'💬',n:'Message History per Ticket',d:'Every message sent to customer in sequence. NOVA reads this before generating next to ensure no repetition and appropriate tone arc.',m:'PostgreSQL'},{i:'👤',n:'Customer Comms Profile',d:'Preferred channel, language, past CSAT scores, opt-out flags, message frequency count for cap enforcement.',m:'MongoDB'},{i:'📝',n:'Template Library + A/B Variants',d:'WhatsApp-approved templates per trigger type with A/B variant tags. NOVA picks based on tier + active A/B test assignment.',m:'PostgreSQL + Redis'}],
+    guardrails:[{i:'📋',n:'WhatsApp Template Compliance',d:'All WhatsApp messages must use Meta-approved templates. NOVA validates template ID and parameter count before sending.',s:'on'},{i:'🔔',n:'Message Frequency Cap',d:'Max 4 messages per ticket per day in Redis counter. P1 confirmed escalations can bypass.',s:'on'},{i:'💰',n:'Compensation Policy Enforcer',d:'Compensation amounts validated against brand config before apply_wallet_credit. Amounts above ₹500 queued for human approval.',s:'on'},{i:'📊',n:'Delivery Receipt Tracking',d:'All messages tracked for delivery via provider webhooks. Undelivered after 2 min → retry on fallback channel.',s:'on'},{i:'🔁',n:'Re-open Sentiment Threshold',d:'Negative reply detection uses a dedicated fast sentiment model, not main LLM. Threshold tunable per brand.',s:'warn'}],
+    feedback:[{m:'CSAT per message variant',a:'A/B test results compared weekly. Winning variant promoted to 100%. Losing variant archived.',c:'Weekly'},{m:'Re-open rate from closure > 5%',a:'Closure messaging or resolution quality reviewed. May indicate premature ticket closure.',c:'Weekly'},{m:'Message delivery failure rate',a:'Channel-level failures tracked. If WhatsApp > 2%, SMS fallback threshold lowered.',c:'Daily'},{m:'CSAT response rate < 40%',a:'Survey timing adjusted (currently 30 min post-closure). Format reviewed (emoji vs star vs NPS).',c:'Weekly'}],
+    costs:[{t:'Standard',m:'Template only (no LLM)',p:'₹0.00 + ₹0.08 WA',u:'Simple dispatch/tracking updates'},{t:'Gold/Silver',m:'claude-sonnet-4-6',p:'~₹0.60/msg',u:'Warm personalised tone'},{t:'Closure',m:'claude-haiku-4-5',p:'~₹0.15/msg',u:'Closure acknowledgement + survey'},{t:'Reply classify',m:'claude-haiku-4-5',p:'~₹0.04/reply',u:'Sentiment + intent of customer reply'}],
+    schema:'{\n  <span class="k">"ticket_id"</span>: <span class="s">"TKT-67821"</span>,\n  <span class="k">"comms_event"</span>: <span class="s">"dispatch_update_sent"</span>,\n  <span class="k">"channel"</span>: <span class="s">"whatsapp"</span>,\n  <span class="k">"delivered"</span>: <span class="b">true</span>,\n  <span class="k">"compensation"</span>: { <span class="k">"type"</span>: <span class="s">"wallet_credit"</span>, <span class="k">"amount"</span>: <span class="n">150</span> },\n  <span class="k">"message_variant"</span>: <span class="s">"dispatch_warm_v2"</span>,\n  <span class="k">"csat_requested"</span>: <span class="b">false</span>\n}'
+  }
+};
+
+let cur='aria',curT='overview';
+
+function go(k){
+  cur=k;curT='overview';
+  const a=A[k];
+  document.documentElement.style.setProperty('--ac',a.color);
+  document.documentElement.style.setProperty('--ac-bg',a.bg);
+  document.documentElement.style.setProperty('--ac-dim',a.dim);
+  document.querySelectorAll('.ani').forEach(el=>el.classList.toggle('on',el.dataset.a===k));
+  document.getElementById('av').textContent=a.emoji;
+  document.getElementById('acd').textContent=a.name;
+  document.getElementById('afl').textContent=a.role+' · Last modified 2d ago by admin@nykaa.com';
+  document.getElementById('ads').textContent=a.desc;
+  document.getElementById('bc').textContent=a.name;
+  document.getElementById('sbn').textContent=a.name;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.t==='overview'));
+  render('overview');
+}
+
+function tab(el,t){
+  curT=t;
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+  el.classList.add('on');
+  render(t);
+}
+
+function render(t){
+  const a=A[cur];
+  const cb=document.getElementById('cb');
+  if(t==='overview') cb.innerHTML=rOV(a);
+  else if(t==='sop') cb.innerHTML=rSOP(a);
+  else if(t==='tools') cb.innerHTML=rTOOLS(a);
+  else if(t==='memory') cb.innerHTML=rMEM(a);
+  else if(t==='guardrails') cb.innerHTML=rGR(a);
+  else if(t==='feedback') cb.innerHTML=rFB(a);
+  else if(t==='costs') cb.innerHTML=rCOSTS(a);
+}
+
+function rOV(a){
+  return `
+  <div class="ss mb16">
+    ${a.stats.map(s=>`<div class="sb"><div class="sv">${s.v}</div><div class="sl">${s.l}</div></div>`).join('')}
+  </div>
+  <div class="g2 mb16">
+    <div class="cc">
+      <div class="cct">🎭 Identity &amp; Model <span class="ccb">Config</span></div>
+      <div class="fl"><div class="fll">Agent Name</div><input class="fi" value="${a.name} — ${a.role}"></div>
+      <div class="fl"><div class="fll">Persona / Style</div><input class="fi" value="${a.style}"></div>
+      <div class="fl"><div class="fll">Greeting / Intro Script</div><textarea class="fi">${a.greeting}</textarea></div>
+      <div class="fl"><div class="fll">Primary LLM Model</div><select class="fsl">
+        <option ${a.model.includes('sonnet')?'selected':''}>claude-sonnet-4-6</option>
+        <option ${a.model.includes('haiku')?'selected':''}>claude-haiku-4-5</option>
+        <option ${a.model.includes('opus')?'selected':''}>claude-opus-4-6</option>
+      </select></div>
+      <div class="fl"><div class="fll">Fallback Model / Mode</div><input class="fi" value="${a.fallback}"></div>
+    </div>
+    <div class="cc">
+      <div class="cct">🎯 Confidence Thresholds</div>
+      ${a.thresholds.map(t=>`<div class="thr"><div class="thr-h"><div class="thr-l">${t.l}</div><div class="thr-v">${t.v}</div></div><div class="thr-tk"><div class="thr-f" style="width:${t.w}"></div></div></div>`).join('')}
+    </div>
+  </div>
+  <div class="g2 mb16">
+    <div class="cc">
+      <div class="cct">🔀 Feature Toggles</div>
+      ${a.toggles.map(t=>`<div class="trow"><div class="tri"><div class="tr-n">${t.n}</div><div class="tr-d">${t.d}</div></div><div class="tog ${t.on?'on':''}" onclick="this.classList.toggle('on')"></div></div>`).join('')}
+    </div>
+    <div class="cc">
+      <div class="cct">🚨 Hard Escalation Triggers</div>
+      <div class="xtl" id="tlist">
+        ${a.triggers.map(x=>`<div class="xi"><div class="xd"></div>${x}<div class="xx" onclick="this.parentElement.remove()">×</div></div>`).join('')}
+      </div>
+      <div class="xadd"><input class="fi" id="newt" placeholder="Add new trigger…" style="flex:1"><button class="btn bg" onclick="addT()">+ Add</button></div>
+    </div>
+  </div>
+  <div class="cc">
+    <div class="cct">📤 Output Event Schema <span class="ccb">Read-only</span></div>
+    <div class="scm">${a.schema}</div>
+  </div>`;
+}
+function addT(){
+  const i=document.getElementById('newt');
+  if(!i.value.trim())return;
+  const d=document.createElement('div');d.className='xi';
+  d.innerHTML=`<div class="xd"></div>${i.value}<div class="xx" onclick="this.parentElement.remove()">×</div>`;
+  document.getElementById('tlist').appendChild(d);i.value='';
+}
+
+function rFlow(f){
+  if(!f)return'';
+  const tc={ACTION:'#7c3aed',TOOL:'#059669',COND:'#d97706',HANDOFF:'#dc4a10'};
+  const nodes=f.steps.map((s,i)=>`
+    <div class="fn" style="margin-right:${i<f.steps.length-1?'26px':'0'}">
+      <div class="fnb ${i===0?'sel':''}" onclick="this.classList.toggle('sel')">
+        <div class="fne">${s.e}</div><div class="fnl">${s.l}</div>
+        <div class="fnt" style="color:${tc[s.t]||'var(--muted)'}">${s.t}</div>
+      </div>
+    </div>
+    ${i<f.steps.length-1?`<div class="far ${s.t==='COND'?'c':''}"></div>`:''}`).join('');
+  return `<div class="ir"><div class="ip">🎯 Intent: <strong>${f.intent}</strong></div><div class="ip">📊 <strong>${f.steps.length}</strong> nodes</div></div>
+    <div class="fc"><div class="fnw">${nodes}<div class="fap">+</div></div></div>`;
+}
+function selFlow(btn,i){
+  document.querySelectorAll('[data-fi]').forEach(b=>b.className='btn bg');
+  btn.className='btn bp';
+  document.getElementById('fd').innerHTML=rFlow(A[cur].flows[i]);
+}
+function rSOP(a){
+  return `<div class="cc mb16">
+    <div class="cct">⚙️ SOP Flow Builder <span class="ccb">Visual Editor</span></div>
+    <p class="sub">Define step-by-step protocols for each intent. Each node is an Action, Tool Call, Condition branch, or Handoff. Click any node to edit.</p>
+    <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
+      ${a.flows.map((f,i)=>`<button class="btn ${i===0?'bp':'bg'}" onclick="selFlow(this,${i})" data-fi="${i}">${f.name}</button>`).join('')}
+      <button class="btn bg" style="margin-left:auto">+ New Flow</button>
+    </div>
+    <div id="fd">${rFlow(a.flows[0])}</div>
+  </div>
+  <div class="g2">
+    <div class="cc"><div class="cct">🔀 Node Type Reference</div>
+      ${[['🟦','ACTION','Agent speaks or performs a step internally. No external call.'],['🟩','TOOL','Calls an external API or internal tool. Must succeed before advancing.'],['🟨','COND','Branches based on a rule (tier, sentiment, order value, etc.).'],['🟪','HANDOFF','Transfers control + full context to next agent or human.']].map(n=>`<div class="xi" style="margin-bottom:5px;gap:10px">${n[0]}<div><strong style="font-size:12.5px">${n[1]}</strong><div style="font-size:11.5px;color:var(--muted);margin-top:1px">${n[2]}</div></div></div>`).join('')}
+    </div>
+    <div class="cc"><div class="cct">📋 SOP Templates Library</div>
+      <p class="sub" style="margin-bottom:12px">Pre-built flows for common intents. Import and customise.</p>
+      ${['Delivery Delay','Wrong Item Received','Return & Refund','Promo Code Issue','Payment Failure','Account Access'].map(t=>`<div class="xi" style="margin-bottom:5px">📄 <span style="flex:1">${t}</span><button class="btn bg" style="padding:3px 9px;font-size:11px">Import</button></div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function rTOOLS(a){
+  const enabled=a.tools.filter(t=>t.on);
+  return `<div class="cc mb16">
+    <div class="cct">🧰 Permitted Tool Registry <span class="ccb">${enabled.length} Active</span></div>
+    <p class="sub">Tools this agent is authorised to call via LLM function calling. The LLM reasons about which tool to call situationally — not hardcoded invocations.</p>
+    <div class="tg">
+      ${a.tools.map(t=>`<div class="tc ${t.on?'':'off'}">
+        <div class="tn">${t.n}</div><div class="td">${t.d}</div>
+        <div class="tf"><div class="tm">${t.m}</div>
+          <div class="tog ${t.on?'on':''}" onclick="this.classList.toggle('on');this.closest('.tc').classList.toggle('off')" style="width:32px;height:18px"></div>
+        </div></div>`).join('')}
+      <div class="tc" style="border:1.5px dashed var(--border2);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;min-height:80px;">
+        <div style="text-align:center;color:var(--soft)"><div style="font-size:22px;margin-bottom:4px">+</div><div style="font-size:11.5px">Add Tool</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="cc"><div class="cct">📡 Tool Call Chain — Last Resolved Ticket (TKT-67821)</div>
+    <p class="sub" style="margin-bottom:12px">Actual sequence of tool calls made by this agent. Shows how the LLM chains tools to arrive at a resolution.</p>
+    ${enabled.slice(0,Math.min(5,enabled.length)).map((t,i)=>`
+    <div style="display:flex;gap:11px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--border)">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--soft);min-width:18px;padding-top:2px">${String(i+1).padStart(2,'0')}</div>
+      <div style="flex:1"><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ac);font-weight:600;margin-bottom:2px">${t.n}(…)</div><div style="font-size:12px;color:var(--muted)">${t.d}</div></div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;background:#f0fdf4;color:#16a34a;border:1px solid #86efac;padding:2px 7px;border-radius:999px;white-space:nowrap">200 OK · ${(Math.random()*380+80).toFixed(0)}ms</div>
+    </div>`).join('')}
+  </div>`;
+}
+
+function rMEM(a){
+  return `<div class="cc mb16">
+    <div class="cct">🧠 Memory Architecture — 3 Layers</div>
+    <p class="sub">LLMs are stateless by default. These three memory layers ensure ${a.name} retains context within a session, across sessions, and across all operational knowledge.</p>
+    ${a.memory.map(m=>`<div class="ml"><div class="mli">${m.i}</div><div style="flex:1"><div class="mln">${m.n}</div><div class="mld">${m.d}</div></div><div class="mlm">${m.m}</div></div>`).join('')}
+  </div>
+  <div class="g2">
+    <div class="cc"><div class="cct">⚙️ Working Memory Config</div>
+      <div class="fl"><div class="fll">Max Context Window (tokens)</div><input class="fi mn" value="16000"></div>
+      <div class="fl"><div class="fll">Summarisation Trigger (tokens)</div><input class="fi mn" value="12000"></div>
+      <div class="fl"><div class="fll">Summarisation Model</div><select class="fsl"><option>claude-haiku-4-5</option><option>claude-sonnet-4-6</option></select></div>
+      <div class="trow"><div class="tri"><div class="tr-n">Include Tool Results in Context</div><div class="tr-d">Append raw tool responses to context window for LLM reasoning.</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+    </div>
+    <div class="cc"><div class="cct">🗂️ Episodic Memory Config</div>
+      <div class="fl"><div class="fll">Memory Record Fields</div>
+        <div class="tl">${['intent','resolution','sentiment_arc','compensation','csat_score'].map(t=>`<div class="tag">${t}<span class="tagx" onclick="this.parentElement.remove()">×</span></div>`).join('')}<div class="taga">+ field</div></div>
+      </div>
+      <div class="fl"><div class="fll">Retention Period</div><select class="fsl"><option>90 days</option><option>180 days</option><option>365 days</option><option>Forever</option></select></div>
+      <div class="fl"><div class="fll">Max Records Injected per Call</div><input class="fi mn" value="5"></div>
+      <div class="fl"><div class="fll">Semantic Memory top-k</div><input class="fi mn" value="5"></div>
+    </div>
+  </div>`;
+}
+
+function rGR(a){
+  return `<div class="cc mb16">
+    <div class="cct">🛡️ Active Guardrails <span class="ccb">${a.guardrails.length} Configured</span></div>
+    <p class="sub">Guardrails sit between the LLM output and action execution. They validate, block, or require approval before any agent output becomes an irreversible action.</p>
+    ${a.guardrails.map(g=>`<div class="gr"><div class="gri">${g.i}</div><div style="flex:1"><div class="grn">${g.n}</div><div class="grd">${g.d}</div></div><div class="grs ${g.s}">${g.s==='on'?'✓ Active':g.s==='warn'?'⚠ Partial':'✗ Off'}</div></div>`).join('')}
+  </div>
+  <div class="g2">
+    <div class="cc"><div class="cct">📤 Output Event Schema</div>
+      <p class="sub" style="margin-bottom:10px">Every output from this agent must conform to this schema before publishing to Kafka. Validation runs before any action is executed.</p>
+      <div class="scm">${a.schema}</div>
+    </div>
+    <div class="cc"><div class="cct">⚙️ Guardrail Settings</div>
+      <div class="fl"><div class="fll">Schema Validation Mode</div><select class="fsl"><option>Strict (reject on any mismatch)</option><option>Lenient (warn only)</option></select></div>
+      <div class="fl"><div class="fll">Max Retry on Guardrail Failure</div><input class="fi mn" value="3"></div>
+      <div class="fl"><div class="fll">High-Risk Action Threshold (₹)</div><input class="fi mn" value="500"></div>
+      <div class="trow"><div class="tri"><div class="tr-n">Human-in-the-Loop for High-Risk</div><div class="tr-d">Actions above risk threshold require human approval before execution.</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+      <div class="trow"><div class="tri"><div class="tr-n">Log All Blocked Actions</div><div class="tr-d">Every guardrail rejection written to audit log with full context and reason.</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+      <div class="trow"><div class="tri"><div class="tr-n">Block Ungrounded Factual Claims</div><div class="tr-d">Claims not traceable to a tool_result in current context are blocked before delivery.</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+    </div>
+  </div>`;
+}
+
+function rFB(a){
+  return `<div class="cc mb16">
+    <div class="cct">🔁 Feedback Loop Configuration</div>
+    <p class="sub">Defines how ${a.name} learns from real outcomes. Each trigger metric feeds a specific improvement action on a defined cadence. This is the self-improvement engine.</p>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:9px;overflow:hidden">
+      <table class="ft">
+        <thead><tr><th>Trigger Metric</th><th>Improvement Action</th><th>Cadence</th></tr></thead>
+        <tbody>${a.feedback.map(f=>`<tr>
+          <td><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ac);font-weight:600">${f.m}</span></td>
+          <td style="color:var(--muted);font-size:12.5px">${f.a}</td>
+          <td><span style="font-family:'JetBrains Mono',monospace;font-size:10px;background:var(--ac-dim);color:var(--ac);padding:2px 7px;border-radius:999px">${f.c}</span></td>
+        </tr>`).join('')}</tbody>
+      </table>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="cc"><div class="cct">🧪 A/B Testing Config</div>
+      <div class="fl"><div class="fll">Test Traffic Split</div><select class="fsl"><option>10% / 90%</option><option>20% / 80%</option><option>50% / 50%</option></select></div>
+      <div class="fl"><div class="fll">Primary Success Metric</div><select class="fsl"><option>CSAT Score</option><option>Resolution Time</option><option>Escalation Rate</option><option>SLA Compliance</option></select></div>
+      <div class="fl"><div class="fll">Minimum Sample Size</div><input class="fi mn" value="500"></div>
+      <div class="trow"><div class="tri"><div class="tr-n">Auto-promote Winning Variant</div><div class="tr-d">Promote winning variant if improvement > 5% and sample size met.</div></div><div class="tog" onclick="this.classList.toggle('on')"></div></div>
+    </div>
+    <div class="cc"><div class="cct">📊 Training Data Pipeline</div>
+      <div class="trow"><div class="tri"><div class="tr-n">Capture Human Override Reasons</div><div class="tr-d">Modal prompts human agents to explain their override. Highest-quality training signal in the system.</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+      <div class="trow"><div class="tri"><div class="tr-n">Tag Low-CSAT Tickets for Review</div><div class="tr-d">CSAT &lt; 3 auto-tagged for weekly ops review and root cause analysis.</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+      <div class="trow"><div class="tri"><div class="tr-n">Export Training Pairs to Dataset</div><div class="tr-d">Outcome-action pairs exported weekly to S3 for model fine-tuning pipeline.</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+      <div class="fl" style="margin-top:12px"><div class="fll">Prompt Refinement Review Cadence</div><select class="fsl"><option>Weekly</option><option>Bi-weekly</option><option>Monthly</option></select></div>
+    </div>
+  </div>`;
+}
+
+function rCOSTS(a){
+  const tc={'P1':'#fee2e2','P2':'#fef9c3','P3':'#f0fdf4','P4':'#f0f9ff','History':'#f5f0ff','Tags':'#f0fdf4','DEX Note':'#f5f0ff','Simple':'#f0fdf4','Complex':'#fef9c3','Pattern':'#fff5f0','Standard':'#f0fdf4','Gold/Silver':'#fff5f0','Closure':'#f5f0ff','Reply classify':'#f0fdf4','SLA scan':'#f0fdf4','Escalation msgs':'#fef9c3','Analytics':'#f0fdf4'};
+  return `<div class="cc mb16">
+    <div class="cct">💰 LLM Cost Configuration <span class="ccb">Model Routing</span></div>
+    <p class="sub">Smart model routing ensures expensive models only run when necessary. Configure which model handles each use case within ${a.name} — the difference between ₹8/ticket and ₹60/ticket lives here.</p>
+    ${a.costs.map(c=>`<div class="cr"><div class="ct" style="background:${tc[c.t]||'#f8f9fb'};color:var(--ink2)">${c.t}</div><div class="cm">${c.m}</div><div class="cp">${c.p}</div><div class="cu">${c.u}</div></div>`).join('')}
+  </div>
+  <div class="g2">
+    <div class="cc"><div class="cct">🚦 Cost Guardrails</div>
+      <div class="fl"><div class="fll">Max Cost per Ticket (₹) — Alert</div><input class="fi mn" value="25"></div>
+      <div class="fl"><div class="fll">Max Tokens per Agent Call</div><input class="fi mn" value="16000"></div>
+      <div class="fl"><div class="fll">Monthly LLM Budget Cap (₹)</div><input class="fi mn" value="50000"></div>
+      <div class="trow"><div class="tri"><div class="tr-n">Cost Anomaly Alerts</div><div class="tr-d">Alert ops if a single ticket costs > 3× average. Indicates a bug or runaway loop.</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+      <div class="trow"><div class="tri"><div class="tr-n">Auto-downgrade at Budget 90%</div><div class="tr-d">Downgrade P3/P4 to smallest available model as budget approaches cap.</div></div><div class="tog" onclick="this.classList.toggle('on')"></div></div>
+    </div>
+    <div class="cc"><div class="cct">📊 Cost Tracking (Today)</div>
+      <div class="ss" style="grid-template-columns:1fr 1fr;margin-bottom:0">
+        <div class="sb" style="padding:12px"><div class="sv" style="font-size:20px">₹${(Math.random()*8+4).toFixed(1)}k</div><div class="sl">Total LLM Cost</div></div>
+        <div class="sb" style="padding:12px"><div class="sv" style="font-size:20px">₹${(Math.random()*4+6).toFixed(0)}</div><div class="sl">Avg per Ticket</div></div>
+        <div class="sb" style="padding:12px"><div class="sv" style="font-size:20px">${(Math.random()*2+1).toFixed(1)}M</div><div class="sl">Tokens Used</div></div>
+        <div class="sb" style="padding:12px"><div class="sv" style="font-size:20px">${(Math.random()*20+65).toFixed(0)}%</div><div class="sl">Cache Hit Rate</div></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+go('aria');
+</script>
+</body>
+</html>
